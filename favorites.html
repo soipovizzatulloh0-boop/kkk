@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="uz" data-theme="light">
+  <head>
+    <!-- =====================================================================
+         fast.vilosiped — Sevimlilar / Izbranniy sahifasi (favorites.html)
+         Senior Front-End Architecture: Multi-page E-Commerce (UZ / RU / EN)
+         Theme: Sky Blue (#0ea5e9 / #38bdf8) + Rose Pink (#ec4899 / #f472b6)
+         ===================================================================== -->
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <title data-i18n="meta.favorites.title">Sevimlilar (Izbranniy) — fast.vilosiped</title>
+    <meta
+      name="description"
+      data-i18n="meta.favorites.description"
+      content="fast.vilosiped sevimlilar ro‘yxati: saqlangan velosipedlarni solishtiring, o‘chiring yoki bir klikda savatchaga o‘tkazing."
+    />
+    <meta name="theme-color" content="#ec4899" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- OpenGraph & Social Metadata -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="fast.vilosiped" />
+    <meta property="og:title" content="Sevimlilar (Izbranniy) — fast.vilosiped" />
+    <meta
+      property="og:description"
+      content="Saqlangan velosipedlar va texnik ko‘rsatkichlarni taqqoslash paneli."
+    />
+
+    <!-- Fonts & Stylesheet -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body class="page-favorites" data-page="favorites">
+    <!-- Accessibility Skip Link -->
+    <a class="skip-link" href="#main-content" data-i18n="a11y.skipToContent">
+      Asosiy mazmunga o‘tish
+    </a>
+
+    <!-- Top Announcement Bar -->
+    <div class="topbar" role="region" aria-label="Aksiyalar va e'lonlar">
+      <div class="container topbar__inner">
+        <div class="topbar__badge">
+          <span class="dot dot--pink" aria-hidden="true"></span>
+          <span data-i18n="topbar.promo">
+            2026 mavsumi: Toshkent bo‘ylab bepul yetkazib berish + 2 yil ramka kafolati
+          </span>
+        </div>
+        <div class="topbar__meta">
+          <span class="topbar__pill" data-i18n="topbar.support">24/7 Servis markazi</span>
+          <a class="topbar__link" href="checkout.html" data-i18n="topbar.trackOrder">
+            Buyurtmani tekshirish
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Primary Header / Navigation -->
+    <header class="site-header" data-header>
+      <div class="container header__inner">
+        <a class="brand" href="index.html" aria-label="fast.vilosiped bosh sahifa">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <circle cx="7.5" cy="19.5" r="4.5" stroke="currentColor" stroke-width="2.2" />
+              <circle cx="20.5" cy="19.5" r="4.5" stroke="currentColor" stroke-width="2.2" />
+              <path
+                d="M7.5 19.5L13 11H19.5L20.5 19.5M13 11L10.5 7.5H7.5M19.5 11L21 7.5H24"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">fast.vilosiped</span>
+            <span class="brand__tag" data-i18n="brand.tagline">Aero &amp; Trail Lab</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Asosiy menyu">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <a class="nav__link" href="index.html" data-i18n="nav.home">Bosh sahifa</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="catalog.html" data-i18n="nav.catalog">Katalog</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="product.html" data-i18n="nav.product">Model tafsiloti</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link is-active" href="favorites.html" aria-current="page" data-i18n="nav.favorites">
+                Sevimlilar
+              </a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="checkout.html" data-i18n="nav.checkout">Buyurtma</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="header__actions">
+          <!-- Language Switcher (UZ / RU / EN) -->
+          <div class="lang-switcher" role="group" aria-label="Tilni tanlash">
+            <button type="button" class="lang-btn is-active" data-lang="uz">UZ</button>
+            <button type="button" class="lang-btn" data-lang="ru">RU</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+
+          <!-- Theme Toggle (Light / Dark Mode) -->
+          <button
+            type="button"
+            class="icon-btn"
+            data-theme-toggle
+            aria-label="Tungi va kunduzgi rejimni almashtirish"
+            title="Light / Dark mode"
+          >
+            <span class="theme-icon" aria-hidden="true">◐</span>
+          </button>
+
+          <!-- Favorites Link with Badge -->
+          <a class="icon-btn icon-btn--badge is-active" href="favorites.html" aria-label="Sevimlilar (Izbranniy)">
+            <span aria-hidden="true">♥</span>
+            <span class="badge badge--pink" data-fav-count>0</span>
+          </a>
+
+          <!-- Cart Drawer Trigger with Badge -->
+          <button
+            type="button"
+            class="btn btn--primary btn--sm cart-trigger"
+            data-cart-open
+            aria-label="Savatchani ochish"
+          >
+            <span data-i18n="cart.button">Savatcha</span>
+            <span class="badge badge--light" data-cart-count>0</span>
+          </button>
+
+          <!-- Mobile Drawer Trigger -->
+          <button
+            type="button"
+            class="icon-btn nav-toggle"
+            data-nav-toggle
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="Mobil menyuni ochish"
+          >
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <aside id="mobile-drawer" class="mobile-drawer" data-mobile-drawer aria-hidden="true">
+      <div class="mobile-drawer__backdrop" data-nav-close></div>
+      <div class="mobile-drawer__panel">
+        <div class="mobile-drawer__head">
+          <span class="brand__name">fast.vilosiped</span>
+          <button type="button" class="icon-btn" data-nav-close aria-label="Menyuni yopish">✕</button>
+        </div>
+        <ul class="mobile-drawer__list">
+          <li><a href="index.html" data-i18n="nav.home">Bosh sahifa</a></li>
+          <li><a href="catalog.html" data-i18n="nav.catalog">Katalog</a></li>
+          <li><a href="product.html" data-i18n="nav.product">Model tafsiloti</a></li>
+          <li><a href="favorites.html" data-i18n="nav.favorites">Sevimlilar</a></li>
+          <li><a href="checkout.html" data-i18n="nav.checkout">Buyurtma</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="main-content">
+      <section class="page-hero page-hero--pink">
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Sahifa yo‘li">
+            <ol>
+              <li><a href="index.html" data-i18n="nav.home">Bosh sahifa</a></li>
+              <li aria-current="page" data-i18n="nav.favorites">Sevimlilar</li>
+            </ol>
+          </nav>
+
+          <div class="page-hero__row">
+            <div>
+              <span class="section__kicker" data-i18n="favorites.kicker">Izbranniy ro‘yxati</span>
+              <h1 class="page-hero__title" data-i18n="favorites.title">
+                Sevimli velosipedlaringiz
+              </h1>
+              <p class="page-hero__subtitle" data-i18n="favorites.subtitle">
+                Saqlangan modellarni taqqoslang, barchasini savatchaga o‘tkazing yoki bevosita buyurtma bering.
+              </p>
+            </div>
+
+            <div class="favorites-actions">
+              <button type="button" class="btn btn--primary" data-fav-move-all data-i18n="favorites.moveAll">
+                Barchasini savatchaga o‘tkazish
+              </button>
+              <button type="button" class="btn btn--ghost" data-fav-clear data-i18n="favorites.clearAll">
+                Ro‘yxatni tozalash
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Favorites Grid -->
+      <section class="section">
+        <div class="container">
+          <div class="grid grid--3" data-favorites-grid></div>
+
+          <!-- Empty State -->
+          <div class="empty-state" data-favorites-empty hidden>
+            <div class="empty-state__icon" aria-hidden="true">♡</div>
+            <h2 data-i18n="favorites.empty.title">Sevimlilar ro‘yxati hozircha bo‘sh</h2>
+            <p data-i18n="favorites.empty.desc">
+              Katalogdan sizga yoqqan velosipedlardagi yurakcha belgisini bosing — ular shu yerda saqlanadi.
+            </p>
+            <a class="btn btn--primary" href="catalog.html" data-i18n="hero.ctaCatalog">
+              Katalogga o‘tish
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Side-by-Side Comparison Section -->
+      <section class="section section--tinted" id="compare" aria-labelledby="compare-heading">
+        <div class="container">
+          <div class="section__head">
+            <div>
+              <span class="section__kicker" data-i18n="compare.kicker">Texnik taqqoslash</span>
+              <h2 id="compare-heading" class="section__title" data-i18n="compare.title">
+                Modellarni yonma-yon solishtirish
+              </h2>
+            </div>
+            <button type="button" class="link-btn" data-compare-clear data-i18n="filter.reset">
+              Tozalash
+            </button>
+          </div>
+
+          <div class="table-wrap" data-compare-table-wrap>
+            <table class="compare-table" data-compare-table>
+              <thead>
+                <tr>
+                  <th data-i18n="compare.param">Ko‘rsatkich</th>
+                  <td colspan="3" class="muted" data-i18n="compare.emptyHint">
+                    Katalog yoki sevimlilardan kamida 2 ta modelni solishtirishga tanlang.
+                  </td>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Slide-over Cart Drawer -->
+    <aside class="cart-drawer" data-cart-drawer aria-hidden="true" aria-label="Savatcha">
+      <div class="cart-drawer__backdrop" data-cart-close></div>
+      <div class="cart-drawer__panel">
+        <div class="cart-drawer__head">
+          <h2 data-i18n="cart.title">Savatcha</h2>
+          <button type="button" class="icon-btn" data-cart-close aria-label="Savatchani yopish">✕</button>
+        </div>
+        <div class="cart-drawer__body" data-cart-items></div>
+        <div class="cart-drawer__foot">
+          <div class="cart-drawer__row">
+            <span data-i18n="cart.subtotal">Jami summa</span>
+            <strong data-cart-subtotal>0 UZS</strong>
+          </div>
+          <div class="cart-drawer__actions">
+            <a class="btn btn--ghost" href="favorites.html" data-i18n="nav.favorites">Sevimlilar</a>
+            <a class="btn btn--primary" href="checkout.html" data-i18n="cart.checkout">Buyurtma berish</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer__grid">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand__name">fast.vilosiped</span>
+          </a>
+          <p class="footer__about" data-i18n="footer.about">
+            Shahar, trassa va tog‘ yo‘llari uchun ishonchli velosipedlar hamda servis markazi.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer__heading" data-i18n="footer.pages">Sahifalar</h3>
+          <ul class="footer__links">
+            <li><a href="index.html" data-i18n="nav.home">Bosh sahifa</a></li>
+            <li><a href="catalog.html" data-i18n="nav.catalog">Katalog</a></li>
+            <li><a href="product.html" data-i18n="nav.product">Model tafsiloti</a></li>
+            <li><a href="favorites.html" data-i18n="nav.favorites">Sevimlilar</a></li>
+            <li><a href="checkout.html" data-i18n="nav.checkout">Buyurtma</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer__heading" data-i18n="footer.contacts">Aloqa</h3>
+          <ul class="footer__links">
+            <li>Toshkent, Shayxontohur tumani</li>
+            <li>+998 (71) 200-45-90</li>
+            <li>support@fastvilosiped.uz</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container footer__bottom">
+        <span data-i18n="footer.copyright">© 2026 fast.vilosiped. Barcha huquqlar himoyalangan.</span>
+      </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-region" data-toast-region aria-live="polite"></div>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

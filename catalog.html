@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="uz" data-theme="light">
+  <head>
+    <!-- =====================================================================
+         fast.vilosiped — Katalog sahifasi (catalog.html)
+         Senior Front-End Architecture: Multi-page E-Commerce (UZ / RU / EN)
+         Theme: Sky Blue (#0ea5e9 / #38bdf8) + Rose Pink (#ec4899 / #f472b6)
+         ===================================================================== -->
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <title data-i18n="meta.catalog.title">Katalog — fast.vilosiped</title>
+    <meta
+      name="description"
+      data-i18n="meta.catalog.description"
+      content="fast.vilosiped to‘liq velosipedlar katalogi: shosse, MTB, gravel, shahar va elektr velosipedlar. Filtr, qidiruv, sevimlilar va tezkor savatcha."
+    />
+    <meta name="theme-color" content="#0ea5e9" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- OpenGraph & Social Metadata -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="fast.vilosiped" />
+    <meta property="og:title" content="Katalog — fast.vilosiped" />
+    <meta
+      property="og:description"
+      content="48+ modellar orasidan filtrlab tanlang, sevimlilarga qo‘shing va bir klikda savatchaga o‘tkazing."
+    />
+
+    <!-- Fonts & Stylesheet -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body class="page-catalog" data-page="catalog">
+    <!-- Accessibility Skip Link -->
+    <a class="skip-link" href="#main-content" data-i18n="a11y.skipToContent">
+      Asosiy mazmunga o‘tish
+    </a>
+
+    <!-- Top Announcement Bar -->
+    <div class="topbar" role="region" aria-label="Aksiyalar va e'lonlar">
+      <div class="container topbar__inner">
+        <div class="topbar__badge">
+          <span class="dot dot--pink" aria-hidden="true"></span>
+          <span data-i18n="topbar.promo">
+            2026 mavsumi: Toshkent bo‘ylab bepul yetkazib berish + 2 yil ramka kafolati
+          </span>
+        </div>
+        <div class="topbar__meta">
+          <span class="topbar__pill" data-i18n="topbar.support">24/7 Servis markazi</span>
+          <a class="topbar__link" href="checkout.html" data-i18n="topbar.trackOrder">
+            Buyurtmani tekshirish
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Primary Header / Navigation -->
+    <header class="site-header" data-header>
+      <div class="container header__inner">
+        <a class="brand" href="index.html" aria-label="fast.vilosiped bosh sahifa">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <circle cx="7.5" cy="19.5" r="4.5" stroke="currentColor" stroke-width="2.2" />
+              <circle cx="20.5" cy="19.5" r="4.5" stroke="currentColor" stroke-width="2.2" />
+              <path
+                d="M7.5 19.5L13 11H19.5L20.5 19.5M13 11L10.5 7.5H7.5M19.5 11L21 7.5H24"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">fast.vilosiped</span>
+            <span class="brand__tag" data-i18n="brand.tagline">Aero &amp; Trail Lab</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Asosiy menyu">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <a class="nav__link" href="index.html" data-i18n="nav.home">Bosh sahifa</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link is-active" href="catalog.html" aria-current="page" data-i18n="nav.catalog">
+                Katalog
+              </a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="product.html" data-i18n="nav.product">Model tafsiloti</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="favorites.html" data-i18n="nav.favorites">Sevimlilar</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="checkout.html" data-i18n="nav.checkout">Buyurtma</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="header__actions">
+          <!-- Language Switcher (UZ / RU / EN) -->
+          <div class="lang-switcher" role="group" aria-label="Tilni tanlash">
+            <button type="button" class="lang-btn is-active" data-lang="uz">UZ</button>
+            <button type="button" class="lang-btn" data-lang="ru">RU</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+
+          <!-- Theme Toggle (Light / Dark Mode) -->
+          <button
+            type="button"
+            class="icon-btn"
+            data-theme-toggle
+            aria-label="Tungi va kunduzgi rejimni almashtirish"
+            title="Light / Dark mode"
+          >
+            <span class="theme-icon" aria-hidden="true">◐</span>
+          </button>
+
+          <!-- Favorites Link with Badge -->
+          <a class="icon-btn icon-btn--badge" href="favorites.html" aria-label="Sevimlilar (Izbranniy)">
+            <span aria-hidden="true">♡</span>
+            <span class="badge badge--pink" data-fav-count>0</span>
+          </a>
+
+          <!-- Cart Drawer Trigger with Badge -->
+          <button
+            type="button"
+            class="btn btn--primary btn--sm cart-trigger"
+            data-cart-open
+            aria-label="Savatchani ochish"
+          >
+            <span data-i18n="cart.button">Savatcha</span>
+            <span class="badge badge--light" data-cart-count>0</span>
+          </button>
+
+          <!-- Mobile Drawer Trigger -->
+          <button
+            type="button"
+            class="icon-btn nav-toggle"
+            data-nav-toggle
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="Mobil menyuni ochish"
+          >
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <aside id="mobile-drawer" class="mobile-drawer" data-mobile-drawer aria-hidden="true">
+      <div class="mobile-drawer__backdrop" data-nav-close></div>
+      <div class="mobile-drawer__panel">
+        <div class="mobile-drawer__head">
+          <span class="brand__name">fast.vilosiped</span>
+          <button type="button" class="icon-btn" data-nav-close aria-label="Menyuni yopish">✕</button>
+        </div>
+        <ul class="mobile-drawer__list">
+          <li><a href="index.html" data-i18n="nav.home">Bosh sahifa</a></li>
+          <li><a href="catalog.html" data-i18n="nav.catalog">Katalog</a></li>
+          <li><a href="product.html" data-i18n="nav.product">Model tafsiloti</a></li>
+          <li><a href="favorites.html" data-i18n="nav.favorites">Sevimlilar</a></li>
+          <li><a href="checkout.html" data-i18n="nav.checkout">Buyurtma</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="main-content">
+      <!-- Catalog Hero / Breadcrumbs -->
+      <section class="page-hero page-hero--catalog">
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Sahifa yo‘li">
+            <ol>
+              <li><a href="index.html" data-i18n="nav.home">Bosh sahifa</a></li>
+              <li aria-current="page" data-i18n="nav.catalog">Katalog</li>
+            </ol>
+          </nav>
+
+          <div class="page-hero__row">
+            <div>
+              <span class="section__kicker" data-i18n="catalog.kicker">2026 Kolleksiyasi</span>
+              <h1 class="page-hero__title" data-i18n="catalog.title">
+                Barcha velosipedlar katalogi
+              </h1>
+              <p class="page-hero__subtitle" data-i18n="catalog.subtitle">
+                Shahar, shosse va tog‘ yo‘llari uchun yengil hamda mustahkam modellar.
+                Filtrlar orqali o‘zingizga mos velosipedni tezda toping.
+              </p>
+            </div>
+
+            <div class="catalog-quick-stats">
+              <div class="mini-stat">
+                <span class="mini-stat__label" data-i18n="catalog.stat.total">Jami modellar</span>
+                <strong class="mini-stat__value" data-catalog-total>0</strong>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat__label" data-i18n="catalog.stat.inStock">Sotuvda bor</span>
+                <strong class="mini-stat__value" data-catalog-instock>0</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Quick Pills -->
+          <div class="pill-strip" role="tablist" aria-label="Tezkor kategoriyalar">
+            <button type="button" class="pill-btn is-active" data-pill-category="all" data-i18n="filter.all">
+              Barchasi
+            </button>
+            <button type="button" class="pill-btn" data-pill-category="road" data-i18n="cat.road.short">
+              Shosse (Road)
+            </button>
+            <button type="button" class="pill-btn" data-pill-category="mtb" data-i18n="cat.mtb.short">
+              Tog‘ (MTB)
+            </button>
+            <button type="button" class="pill-btn" data-pill-category="gravel" data-i18n="cat.gravel.short">
+              Gravel
+            </button>
+            <button type="button" class="pill-btn" data-pill-category="ebike" data-i18n="cat.ebike.short">
+              E-Bike
+            </button>
+            <button type="button" class="pill-btn" data-pill-category="city" data-i18n="cat.city.short">
+              Shahar (City)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Catalog Layout: Sidebar Filters + Results Grid -->
+      <section class="section catalog-section">
+        <div class="container catalog-layout">
+          <!-- Filters Sidebar -->
+          <aside class="filters-sidebar" id="filters-sidebar" data-filters-panel aria-label="Filtrlar">
+            <div class="filters-sidebar__head">
+              <h2 class="filters-sidebar__title" data-i18n="filter.heading">Filtrlar</h2>
+              <button type="button" class="link-btn" data-filters-reset data-i18n="filter.reset">
+                Tozalash
+              </button>
+              <button
+                type="button"
+                class="icon-btn filters-close"
+                data-filters-close
+                aria-label="Filtrlarni yopish"
+              >
+                ✕
+              </button>
+            </div>
+
+            <!-- Search Inside Catalog -->
+            <div class="filter-group">
+              <label class="filter-group__label" for="catalog-search" data-i18n="filter.searchLabel">
+                Model yoki brend qidirish
+              </label>
+              <input
+                id="catalog-search"
+                type="search"
+                class="input"
+                data-filter-search
+                placeholder="Aero, Trail, Pink..."
+                data-i18n-placeholder="search.placeholder"
+              />
+            </div>
+
+            <!-- Category Filter -->
+            <div class="filter-group">
+              <h3 class="filter-group__title" data-i18n="filter.category">Kategoriya</h3>
+              <label class="check">
+                <input type="checkbox" value="road" data-filter-category />
+                <span data-i18n="cat.road.short">Shosse (Road)</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" value="mtb" data-filter-category />
+                <span data-i18n="cat.mtb.short">Tog‘ (MTB)</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" value="gravel" data-filter-category />
+                <span data-i18n="cat.gravel.short">Gravel</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" value="ebike" data-filter-category />
+                <span data-i18n="cat.ebike.short">E-Bike</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" value="city" data-filter-category />
+                <span data-i18n="cat.city.short">Shahar (City)</span>
+              </label>
+            </div>
+
+            <!-- Price Range Filter -->
+            <div class="filter-group">
+              <div class="filter-group__row">
+                <h3 class="filter-group__title" data-i18n="filter.price">Maksimal narx</h3>
+                <strong class="filter-price-readout" data-price-readout>35 000 000 UZS</strong>
+              </div>
+              <input
+                type="range"
+                min="3000000"
+                max="35000000"
+                step="500000"
+                value="35000000"
+                class="range-input"
+                data-filter-price
+                aria-label="Maksimal narx"
+              />
+              <div class="range-marks">
+                <span>3 mln</span>
+                <span>18 mln</span>
+                <span>35 mln</span>
+              </div>
+            </div>
+
+            <!-- Brand Filter -->
+            <div class="filter-group">
+              <h3 class="filter-group__title" data-i18n="filter.brand">Brend</h3>
+              <label class="check">
+                <input type="checkbox" value="FastLab" data-filter-brand />
+                <span>FastLab</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" value="AeroPulse" data-filter-brand />
+                <span>AeroPulse</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" value="TrailPeak" data-filter-brand />
+                <span>TrailPeak</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" value="VoltRide" data-filter-brand />
+                <span>VoltRide</span>
+              </label>
+            </div>
+
+            <!-- Frame Material Filter -->
+            <div class="filter-group">
+              <h3 class="filter-group__title" data-i18n="filter.material">Rama materiali</h3>
+              <label class="check">
+                <input type="checkbox" value="Carbon" data-filter-material />
+                <span>Carbon T800</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" value="Aluminum" data-filter-material />
+                <span>Aluminum 6061</span>
+              </label>
+              <label class="check">
+                <input type="checkbox" value="Chromoly" data-filter-material />
+                <span>Chromoly Steel</span>
+              </label>
+            </div>
+
+            <!-- Frame Size Filter -->
+            <div class="filter-group">
+              <h3 class="filter-group__title" data-i18n="filter.size">O‘lcham</h3>
+              <div class="size-grid">
+                <button type="button" class="size-chip" data-filter-size="S">S</button>
+                <button type="button" class="size-chip" data-filter-size="M">M</button>
+                <button type="button" class="size-chip" data-filter-size="L">L</button>
+                <button type="button" class="size-chip" data-filter-size="XL">XL</button>
+              </div>
+            </div>
+
+            <!-- Color Accent Filter -->
+            <div class="filter-group">
+              <h3 class="filter-group__title" data-i18n="filter.color">Rang aksenti</h3>
+              <div class="swatch-row">
+                <button type="button" class="swatch swatch--sky" data-filter-color="sky" title="Havorang" aria-label="Havorang"></button>
+                <button type="button" class="swatch swatch--pink" data-filter-color="pink" title="Pushtirang" aria-label="Pushtirang"></button>
+                <button type="button" class="swatch swatch--slate" data-filter-color="dark" title="Qora / Grafit" aria-label="Qora"></button>
+                <button type="button" class="swatch swatch--white" data-filter-color="white" title="Oq / Pearl" aria-label="Oq"></button>
+              </div>
+            </div>
+
+            <!-- Availability Toggle -->
+            <div class="filter-group">
+              <label class="switch">
+                <input type="checkbox" data-filter-instock />
+                <span class="switch__slider" aria-hidden="true"></span>
+                <span class="switch__label" data-i18n="filter.inStockOnly">Faqat sotuvda bor</span>
+              </label>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn--primary btn--full filters-apply-mobile"
+              data-filters-close
+              data-i18n="filter.apply"
+            >
+              Natijalarni ko‘rish
+            </button>
+          </aside>
+
+          <!-- Main Results Column -->
+          <div class="catalog-content">
+            <!-- Toolbar: Count, Mobile Filter Btn, Sort, View Toggle -->
+            <div class="catalog-toolbar">
+              <div class="catalog-toolbar__left">
+                <button
+                  type="button"
+                  class="btn btn--soft btn--sm filters-open-mobile"
+                  data-filters-open
+                  aria-controls="filters-sidebar"
+                >
+                  <span aria-hidden="true">⚙</span>
+                  <span data-i18n="filter.heading">Filtrlar</span>
+                </button>
+                <p class="results-count">
+                  <span data-i18n="catalog.showing">Ko‘rsatilmoqda:</span>
+                  <strong data-results-count>0</strong>
+                  <span data-i18n="catalog.items">ta model</span>
+                </p>
+              </div>
+
+              <div class="catalog-toolbar__right">
+                <label class="sr-only" for="catalog-sort" data-i18n="sort.label">Saralash</label>
+                <select id="catalog-sort" class="select" data-catalog-sort>
+                  <option value="featured" data-i18n="sort.featured">Tavsiya etilgan</option>
+                  <option value="price-asc" data-i18n="sort.priceAsc">Arzonroqdan qimmatroqqa</option>
+                  <option value="price-desc" data-i18n="sort.priceDesc">Qimmatroqdan arzonroqqa</option>
+                  <option value="rating-desc" data-i18n="sort.rating">Eng yuqori baho</option>
+                  <option value="name-asc" data-i18n="sort.name">Nomi (A–Z)</option>
+                </select>
+
+                <div class="view-toggle" role="group" aria-label="Ko‘rinish">
+                  <button
+                    type="button"
+                    class="icon-btn is-active"
+                    data-view-mode="grid"
+                    title="Grid"
+                    aria-label="Setka ko‘rinishi"
+                  >
+                    ⊞
+                  </button>
+                  <button
+                    type="button"
+                    class="icon-btn"
+                    data-view-mode="list"
+                    title="List"
+                    aria-label="Ro‘yxat ko‘rinishi"
+                  >
+                    ☰
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Active Filters Chips Bar -->
+            <div class="active-filters" data-active-filters aria-live="polite"></div>
+
+            <!-- Product Grid (Rendered Dynamically by app.js) -->
+            <div class="grid grid--3 catalog-grid" data-catalog-grid></div>
+
+            <!-- Empty State -->
+            <div class="empty-state" data-catalog-empty hidden>
+              <div class="empty-state__icon" aria-hidden="true">🚲</div>
+              <h3 data-i18n="catalog.empty.title">Hech qanday velosiped topilmadi</h3>
+              <p data-i18n="catalog.empty.desc">
+                Filtr parametrlarini kengaytiring yoki barcha filtrlarni tozalab ko‘ring.
+              </p>
+              <button type="button" class="btn btn--primary" data-filters-reset data-i18n="filter.resetAll">
+                Barcha filtrlarni tozalash
+              </button>
+            </div>
+
+            <!-- Pagination -->
+            <nav class="pagination" aria-label="Sahifalash" data-pagination></nav>
+          </div>
+        </div>
+      </section>
+
+      <!-- Help Banner -->
+      <section class="section">
+        <div class="container">
+          <div class="promo-banner promo-banner--soft">
+            <div class="promo-banner__content">
+              <span class="chip chip--sky" data-i18n="help.tag">MASLAHAT KERAKMI?</span>
+              <h2 data-i18n="help.title">Bo‘yingiz va uslubingizga mos o‘lchamni tanlaymiz</h2>
+              <p data-i18n="help.desc">
+                Shosse, MTB yoki shahar velosipedi bo‘yicha bepul mutaxassis konsultatsiyasi.
+              </p>
+            </div>
+            <div class="promo-banner__actions">
+              <a class="btn btn--primary" href="checkout.html" data-i18n="help.cta">
+                Buyurtma &amp; Konsultatsiya
+              </a>
+              <a class="btn btn--ghost" href="favorites.html" data-i18n="nav.favorites">
+                Sevimlilarim
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Compare Bar -->
+    <div class="compare-bar" data-compare-bar hidden>
+      <div class="container compare-bar__inner">
+        <div class="compare-bar__info">
+          <strong data-compare-count>0</strong>
+          <span data-i18n="compare.selected">ta model solishtirishga tanlandi</span>
+        </div>
+        <div class="compare-bar__actions">
+          <button type="button" class="btn btn--ghost btn--sm" data-compare-clear data-i18n="filter.reset">
+            Tozalash
+          </button>
+          <a class="btn btn--primary btn--sm" href="favorites.html#compare" data-i18n="compare.open">
+            Taqqoslash
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div class="modal" data-quickview-modal aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal__backdrop" data-quickview-close></div>
+      <div class="modal__dialog">
+        <button type="button" class="icon-btn modal__close" data-quickview-close aria-label="Yopish">✕</button>
+        <div class="modal__body" data-quickview-body></div>
+      </div>
+    </div>
+
+    <!-- Slide-over Cart Drawer -->
+    <aside class="cart-drawer" data-cart-drawer aria-hidden="true" aria-label="Savatcha">
+      <div class="cart-drawer__backdrop" data-cart-close></div>
+      <div class="cart-drawer__panel">
+        <div class="cart-drawer__head">
+          <h2 data-i18n="cart.title">Savatcha</h2>
+          <button type="button" class="icon-btn" data-cart-close aria-label="Savatchani yopish">✕</button>
+        </div>
+        <div class="cart-drawer__body" data-cart-items></div>
+        <div class="cart-drawer__foot">
+          <div class="cart-drawer__row">
+            <span data-i18n="cart.subtotal">Jami summa</span>
+            <strong data-cart-subtotal>0 UZS</strong>
+          </div>
+          <div class="cart-drawer__actions">
+            <a class="btn btn--ghost" href="favorites.html" data-i18n="nav.favorites">Sevimlilar</a>
+            <a class="btn btn--primary" href="checkout.html" data-i18n="cart.checkout">Buyurtma berish</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer__grid">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand__name">fast.vilosiped</span>
+          </a>
+          <p class="footer__about" data-i18n="footer.about">
+            Shahar, trassa va tog‘ yo‘llari uchun ishonchli velosipedlar hamda servis markazi.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer__heading" data-i18n="footer.pages">Sahifalar</h3>
+          <ul class="footer__links">
+            <li><a href="index.html" data-i18n="nav.home">Bosh sahifa</a></li>
+            <li><a href="catalog.html" data-i18n="nav.catalog">Katalog</a></li>
+            <li><a href="product.html" data-i18n="nav.product">Model tafsiloti</a></li>
+            <li><a href="favorites.html" data-i18n="nav.favorites">Sevimlilar</a></li>
+            <li><a href="checkout.html" data-i18n="nav.checkout">Buyurtma</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer__heading" data-i18n="footer.contacts">Aloqa</h3>
+          <ul class="footer__links">
+            <li>Toshkent, Shayxontohur tumani</li>
+            <li>+998 (71) 200-45-90</li>
+            <li>support@fastvilosiped.uz</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container footer__bottom">
+        <span data-i18n="footer.copyright">© 2026 fast.vilosiped. Barcha huquqlar himoyalangan.</span>
+      </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-region" data-toast-region aria-live="polite"></div>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
